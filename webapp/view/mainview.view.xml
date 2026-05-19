@@ -1,0 +1,60 @@
+<mvc:View controllerName="sapips.training.odata.controller.mainview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+            
+<Table id="productsTable"
+             items="{
+                path: '/Products',
+                    sorter: {
+                    path: 'ProductName',
+                    descending: false
+                    },
+                 filters: [
+                     {
+                 path: 'Discontinued',
+                operator: 'EQ',
+                value1: false
+                }
+             ]
+        }"
+             inset="false">
+             <infoToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>productDesc}" />
+                    </Toolbar>
+             </infoToolbar>
+
+                <columns>
+                    <Column>
+                        <Text id="productNameColumn" text="{i18n>productName}" />
+                    </Column>
+                    <Column>
+                        <Text id="productSupplieridColumn" text="{i18n>productSupplierid}" />
+                    </Column>
+                    <Column >
+                        <Text id="productPriceColumn" text="{i18n>productPrice}" /> 
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                        <ObjectIdentifier title="{ProductName}" text="
+                            {
+                                 parts: [
+                                 { path: 'i18n>productId' },
+                                  { path: 'ProductID' }
+                              ],
+                             formatter: '.formatProductId'
+                          }" />
+                        <Text text="{SupplierID}"/>
+                        <ObjectIdentifier title="{UnitPrice}" text="{QuantityPerUnit}" />
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+    </Page>
+</mvc:View>
